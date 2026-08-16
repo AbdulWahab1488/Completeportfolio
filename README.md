@@ -39,8 +39,8 @@ A clean, high-performance, and responsive personal portfolio website for **Abdul
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/AbdulWahab1488/My_Portfolio.git
-cd My_Portfolio
+git clone https://github.com/AbdulWahab1488/Completeportfolio.git
+cd Completeportfolio
 ```
 
 ### 2. Install Dependencies
@@ -70,7 +70,7 @@ npm run preview
 ## 📂 Project Structure
 
 ```
-My_Portfolio/
+Completeportfolio/
 ├── public/
 │   ├── Abdul_Wahab_Resume.pdf  # Official PDF Resume
 │   ├── favicon.svg             # Developer SVG Favicon
