@@ -7,7 +7,6 @@ import {
   Copy, 
   Check,
   Send,
-  Download,
   FileText
 } from "lucide-react";
 import profileImg from "../assets/profile.jpg";

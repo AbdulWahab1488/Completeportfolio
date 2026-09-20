@@ -2,15 +2,11 @@ import React, { useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 import ProjectModal from "./ProjectModal";
 import { 
-  Server, 
   Bot, 
   ShieldCheck, 
   Database, 
   ArrowUpRight, 
-  Sparkles, 
   Code2, 
-  ExternalLink,
-  Cpu,
   Flame
 } from "lucide-react";
 

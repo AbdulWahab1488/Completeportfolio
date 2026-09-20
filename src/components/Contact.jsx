@@ -10,8 +10,7 @@ import {
   MessageSquare, 
   Copy, 
   Check, 
-  ArrowUpRight,
-  Sparkles
+  ArrowUpRight
 } from "lucide-react";
 
 export default function Contact() {
@@ -48,7 +47,7 @@ export default function Contact() {
           origin: { y: 0.6 },
           colors: ["#10b981", "#06b6d4", "#3b82f6", "#ffffff"],
         });
-      } catch (err) {
+      } catch {
         // ignore if confetti fails
       }
     }, 1000);

@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
-import { X, CheckCircle2, Server, Layers, Cpu, Code2, Sparkles, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { X, CheckCircle2, Server } from "lucide-react";
 
-export default function ProjectModal({ project, onClose }) {
+export function ProjectModal({ project, onClose }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -17,229 +18,142 @@ export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 100,
-        backgroundColor: "rgba(4, 7, 13, 0.85)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "1rem",
-        animation: "fadeIn 0.2s ease-out",
-      }}
-      onClick={onClose}
-    >
-      <div
-        className="glass-card"
-        style={{
-          width: "100%",
-          maxWidth: "760px",
-          maxHeight: "90vh",
-          overflowY: "auto",
-          backgroundColor: "#0d1322",
-          border: "1px solid rgba(255, 255, 255, 0.12)",
-          borderRadius: "var(--radius-xl)",
-          padding: "2rem",
-          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.8)",
-          position: "relative",
+    <>
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="fixed inset-0 bg-black/85 backdrop-blur-md z-50 cursor-pointer"
+      />
+
+      {/* Modal Content */}
+      <motion.div
+        layoutId={`project-card-${project.id}`}
+        className="fixed inset-0 m-auto w-[92%] max-w-2xl h-fit max-h-[88vh] bg-slate-900 border border-slate-700 rounded-3xl z-50 overflow-hidden shadow-2xl flex flex-col"
+        animate={{
+          boxShadow: [
+            "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
+            "0 25px 60px -12px rgba(255, 1, 79, 0.25)",
+            "0 25px 50px -12px rgba(0, 0, 0, 0.6)",
+          ],
         }}
-        onClick={(e) => e.stopPropagation()}
+        exit={{ opacity: 0, scale: 0.95 }}
+        transition={{
+          default: { type: "spring", stiffness: 260, damping: 26 },
+          boxShadow: {
+            repeat: Infinity,
+            duration: 3.5,
+            ease: "easeInOut",
+          },
+        }}
       >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          style={{
-            position: "absolute",
-            top: "1.5rem",
-            right: "1.5rem",
-            background: "rgba(255, 255, 255, 0.06)",
-            border: "1px solid var(--border-subtle)",
-            borderRadius: "50%",
-            width: "36px",
-            height: "36px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "var(--text-secondary)",
-            cursor: "pointer",
-            transition: "all 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.color = "#fff";
-            e.currentTarget.style.background = "rgba(255, 255, 255, 0.12)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.color = "var(--text-secondary)";
-            e.currentTarget.style.background = "rgba(255, 255, 255, 0.06)";
-          }}
-        >
-          <X size={18} />
-        </button>
-
-        {/* Modal Header */}
-        <div style={{ marginBottom: "1.5rem" }}>
-          <span
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
-              color: "var(--accent-emerald)",
-              display: "inline-block",
-              marginBottom: "0.4rem",
-            }}
+        {/* Top Header Bar */}
+        <div className="p-6 md:p-8 pb-4 border-b border-white/5 relative bg-slate-900/90 flex justify-between items-start">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full">
+              {project.category}
+            </span>
+            <h3 className="text-2xl md:text-3xl font-bold text-white mt-3 font-sans">
+              {project.title}
+            </h3>
+            <p className="text-accent font-mono text-sm mt-1">{project.tech}</p>
+          </div>
+          <button
+            onClick={onClose}
+            className="bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white p-2 rounded-full transition-colors border border-white/10 cursor-pointer"
           >
-            {project.category}
-          </span>
-          <h3 style={{ fontSize: "1.85rem", fontWeight: 800, color: "var(--text-primary)", marginBottom: "0.5rem" }}>
-            {project.title}
-          </h3>
-          <p style={{ fontSize: "1.05rem", color: "var(--accent-cyan)", fontWeight: 500 }}>
-            {project.tagline}
-          </p>
+            <X size={20} />
+          </button>
         </div>
 
-        {/* Overview Summary */}
-        <div
-          style={{
-            background: "rgba(15, 23, 42, 0.6)",
-            padding: "1.25rem",
-            borderRadius: "var(--radius-md)",
-            border: "1px solid var(--border-subtle)",
-            marginBottom: "1.75rem",
-            fontSize: "0.95rem",
-            lineHeight: 1.6,
-            color: "var(--text-secondary)",
-          }}
-        >
-          {project.summary}
-        </div>
-
-        {/* Key Engineering Details (From CV) */}
-        <div style={{ marginBottom: "1.75rem" }}>
-          <h4
-            style={{
-              fontSize: "1.05rem",
-              fontWeight: 700,
-              color: "var(--text-primary)",
-              marginBottom: "0.85rem",
-              display: "flex",
-              alignItems: "center",
-              gap: "0.5rem",
-            }}
-          >
-            <CheckCircle2 size={18} color="var(--accent-emerald)" />
-            <span>Key Engineering Implementations</span>
-          </h4>
-          <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.65rem" }}>
-            {project.bullets.map((bullet, idx) => (
-              <li
-                key={idx}
-                style={{
-                  display: "flex",
-                  gap: "0.75rem",
-                  fontSize: "0.9rem",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.55,
-                }}
-              >
-                <span
-                  style={{
-                    color: "var(--accent-emerald)",
-                    fontWeight: "bold",
-                    flexShrink: 0,
-                    marginTop: "2px",
-                  }}
-                >
-                  •
-                </span>
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Mock Endpoints API Architecture */}
-        {project.mockEndpoints && (
-          <div style={{ marginBottom: "1.75rem" }}>
-            <h4
-              style={{
-                fontSize: "1.05rem",
-                fontWeight: 700,
-                color: "var(--text-primary)",
-                marginBottom: "0.85rem",
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-              }}
-            >
-              <Server size={18} color="var(--accent-cyan)" />
-              <span>API Endpoints Architecture</span>
+        {/* Scrollable Body */}
+        <div className="p-6 md:p-8 overflow-y-auto space-y-6">
+          <div>
+            <h4 className="text-xs uppercase tracking-widest text-slate-400 font-mono mb-2">
+              Overview
             </h4>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              {project.mockEndpoints.map((ep, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.75rem",
-                    padding: "0.6rem 0.9rem",
-                    borderRadius: "6px",
-                    background: "#080c14",
-                    border: "1px solid rgba(255, 255, 255, 0.05)",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.825rem",
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontWeight: 700,
-                      color: ep.method === "POST" ? "#f59e0b" : ep.method === "GET" ? "#10b981" : ep.method === "DELETE" ? "#ef4444" : "#38bdf8",
-                      padding: "0.15rem 0.4rem",
-                      borderRadius: "4px",
-                      background: "rgba(255, 255, 255, 0.05)",
-                      fontSize: "0.75rem",
-                    }}
+            <p className="text-slate-300 leading-relaxed text-base">
+              {project.fullDescription}
+            </p>
+          </div>
+
+          {/* Key Implementations */}
+          {project.features && (
+            <div>
+              <h4 className="text-sm font-bold text-white uppercase tracking-wider font-mono mb-3 flex items-center gap-2">
+                <CheckCircle2 size={16} className="text-accent" />
+                Key Engineering Highlights
+              </h4>
+              <ul className="space-y-2 text-slate-300 text-sm list-disc pl-5 marker:text-accent">
+                {project.features.map((feature, idx) => (
+                  <li key={idx} className="leading-relaxed">
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Mock Endpoints Architecture */}
+          {project.mockEndpoints && (
+            <div>
+              <h4 className="text-sm font-bold text-white uppercase tracking-wider font-mono mb-3 flex items-center gap-2">
+                <Server size={16} className="text-accent" />
+                API Endpoints Architecture
+              </h4>
+              <div className="space-y-2 bg-slate-950/80 p-3.5 rounded-xl border border-white/5 font-mono text-xs">
+                {project.mockEndpoints.map((ep, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-white/5 last:border-0"
                   >
-                    {ep.method}
-                  </span>
-                  <span style={{ color: "#f8fafc", fontWeight: 600 }}>{ep.path}</span>
-                  <span style={{ color: "#64748b", marginLeft: "auto", fontSize: "0.775rem", fontFamily: "var(--font-sans)" }}>
-                    {ep.desc}
-                  </span>
-                </div>
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`px-2 py-0.5 rounded text-[11px] font-bold ${
+                          ep.method === "POST"
+                            ? "bg-emerald-500/20 text-emerald-400"
+                            : ep.method === "GET"
+                            ? "bg-cyan-500/20 text-cyan-400"
+                            : ep.method === "DELETE"
+                            ? "bg-red-500/20 text-red-400"
+                            : "bg-amber-500/20 text-amber-400"
+                        }`}
+                      >
+                        {ep.method}
+                      </span>
+                      <span className="text-slate-200">{ep.path}</span>
+                    </div>
+                    <span className="text-slate-400 text-[11px] font-sans">
+                      {ep.desc}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Tech Tags */}
+          <div>
+            <h4 className="text-xs uppercase tracking-widest text-slate-400 font-mono mb-2">
+              Technologies
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {project.tags?.map((tag, idx) => (
+                <span
+                  key={idx}
+                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 text-xs font-mono"
+                >
+                  {tag}
+                </span>
               ))}
             </div>
           </div>
-        )}
-
-        {/* Tech Stack Badges */}
-        <div>
-          <h4
-            style={{
-              fontSize: "0.95rem",
-              fontWeight: 700,
-              color: "var(--text-primary)",
-              marginBottom: "0.65rem",
-            }}
-          >
-            Technologies Used
-          </h4>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            {project.tags.map((tag, idx) => (
-              <span key={idx} className="tech-tag primary">
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </>
   );
 }
+
+export default ProjectModal;
