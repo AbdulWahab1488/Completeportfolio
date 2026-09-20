@@ -7,6 +7,7 @@ import {
   Copy, 
   Check,
   Send,
+  Download,
   FileText
 } from "lucide-react";
 import profileImg from "../assets/profile.jpg";
@@ -99,7 +100,7 @@ export default function Hero() {
                 maxWidth: "540px",
               }}
             >
-              Motivated Web Development student with a focus on Backend Development using{" "}
+              Motivated Web Developer with a focus on Backend Development using{" "}
               <strong style={{ color: "var(--accent-emerald)" }}>Node.js</strong>. Familiar with JavaScript, Node.js, Express.js, REST APIs, and basic databases. Seeking a Web Development Internship to gain hands-on experience and grow as a Backend Developer.
             </p>
 

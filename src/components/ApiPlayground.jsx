@@ -5,9 +5,11 @@ import {
   Play, 
   Check, 
   Copy, 
+  Server, 
   RefreshCw, 
   CheckCircle,
-  Clock
+  Clock,
+  Sparkles
 } from "lucide-react";
 
 export default function ApiPlayground() {
