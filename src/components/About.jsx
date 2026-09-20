@@ -80,7 +80,7 @@ export default function About() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem", color: "var(--text-secondary)", fontSize: "1rem", lineHeight: "1.7" }}>
               <p>
-                I am a passionate Software Engineering student at{" "}
+                I am a passionate Software Engineer from{" "}
                 <strong style={{ color: "var(--text-primary)" }}>International Islamic University, Islamabad</strong>{" "}
                 (2022 - 2026), with a clear focus on <strong style={{ color: "var(--accent-emerald)" }}>Backend Engineering</strong>.
               </p>

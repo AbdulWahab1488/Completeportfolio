@@ -100,8 +100,8 @@ export default function Hero() {
                 maxWidth: "540px",
               }}
             >
-              Motivated Web Developer with a focus on Backend Development using{" "}
-              <strong style={{ color: "var(--accent-emerald)" }}>Node.js</strong>. Familiar with JavaScript, Node.js, Express.js, REST APIs, and basic databases. Seeking a Web Development Internship to gain hands-on experience and grow as a Backend Developer.
+              Backend Developer with hands-on experience building RESTful APIs using{" "}
+              <strong style={{ color: "var(--accent-emerald)" }}>Node.js</strong> and Express.js. Skilled in implementing secure JWT authentication with bcrypt password hashing and designing MongoDB databases with Mongoose.
             </p>
 
             {/* Quick Contact Badges */}

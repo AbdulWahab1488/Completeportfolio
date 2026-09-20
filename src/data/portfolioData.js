@@ -1,9 +1,9 @@
 export const portfolioData = {
   personal: {
     name: "Abdul Wahab",
-    role: "Web Developer",
-    subRole: "Backend Developer & Software Engineering Student",
-    tagline: "Software Engineering student at International Islamic University Islamabad, with a focus on Backend Development using Node.js, Express.js, REST APIs, and MongoDB.",
+    role: "Backend Developer | Node.js",
+    subRole: "Backend Developer & Software Engineer",
+    tagline: "Backend developer with hands-on experience building RESTful APIs using Node.js and Express.js, implementing secure JWT authentication, and designing MongoDB databases.",
     email: "abdul.wahab1488@gmail.com",
     phone: "+92 3068131940",
     phoneDisplay: "+92 306 8131940",
@@ -11,78 +11,72 @@ export const portfolioData = {
     github: "https://github.com/AbdulWahab1488",
     resumeUrl: "/Abdul_Wahab_Resume.pdf",
     location: "Islamabad, Pakistan",
-    availability: "Seeking Web Development Internship",
+    availability: "Available for Roles & Internships",
     languages: [
-      { name: "English", level: "Fluent" },
-      { name: "Urdu", level: "Fluent" },
+      { name: "English", level: "Full Professional Proficiency" },
+      { name: "Urdu", level: "Native Proficiency" },
     ],
     bio: [
-      "Motivated Web Developer with a focus on Backend Development using Node.js.",
-      "Familiar with JavaScript, Node.js, Express.js, REST APIs, and basic databases. Seeking a Web Development Internship to gain hands-on experience and grow as a Backend Developer.",
+      "Backend developer with hands-on experience building RESTful APIs using Node.js and Express.js. Skilled in implementing secure JWT authentication with bcrypt password hashing and designing MongoDB databases with Mongoose for user and workout data.",
+      "Experienced in integrating Google Gemini AI with LangChain to deliver AI-powered fitness and nutrition assistance through a backend chat API. Focused on building secure, maintainable APIs, with basic frontend knowledge (HTML, CSS, React.js) to support cross-team collaboration. Eager to grow in a collaborative engineering team while deepening my backend and API design expertise.",
     ],
     stats: [
       { label: "Education", value: "BS Software Eng." },
       { label: "University", value: "IIUI (2022-2026)" },
       { label: "Primary Stack", value: "Node.js & Express" },
-      { label: "Status", value: "Available for Internship" },
+      { label: "Focus", value: "Backend & APIs" },
     ],
   },
 
   skills: [
     {
-      category: "Backend",
-      items: ["Node.js", "Express.js", "REST APIs"],
+      category: "Backend Development",
+      items: ["Node.js", "Express.js", "RESTful API Design", "Client-Server Communication", "JSON Data Handling"],
     },
     {
-      category: "Programming",
-      items: ["JavaScript", "Basic OOP", "Async Programming"],
+      category: "Authentication & Security",
+      items: ["JWT Authentication", "bcrypt Password Hashing"],
     },
     {
-      category: "Database",
-      items: ["MongoDB", "CRUD Operations"],
+      category: "Databases",
+      items: ["MongoDB", "Mongoose", "CRUD Operations", "Data Modeling"],
+    },
+    {
+      category: "Programming Languages",
+      items: ["JavaScript"],
+    },
+    {
+      category: "Frontend (Basic)",
+      items: ["HTML", "CSS", "React.js"],
     },
     {
       category: "Tools",
-      items: ["Git", "GitHub", "VS Code", "Postman"],
-    },
-    {
-      category: "Frontend",
-      items: ["HTML5", "CSS3", "JavaScript"],
+      items: ["VS Code", "Git", "GitHub", "Postman", "MongoDB Atlas", "Vercel"],
     },
   ],
 
   experience: [
     {
-      title: "Backend Development",
-      company: "Personal Projects — Formoptix",
-      period: "2025 - 2026",
-      location: "Islamabad, Pakistan",
-      highlights: [
-        "Developed backend services using Node.js and Express.js, implementing RESTful APIs for user and workout management.",
-        "Implemented JWT-based authentication with secure password hashing using bcrypt for user account protection.",
-        "Integrated MongoDB with Mongoose to manage user profiles, workout records, CRUD operations, and data relationships.",
-        "Integrated Google Gemini AI using LangChain to provide AI-powered fitness and nutrition assistance through a backend chat API.",
-      ],
-    },
-    {
-      title: "Web Development Training",
+      title: "Backend Developer",
       company: "Solutions Player",
-      period: "Jun 2026 - Present",
+      period: "Mar 2026 – Present",
       location: "Islamabad, Pakistan",
       highlights: [
-        "Learned the fundamentals of HTML, CSS, and JavaScript.",
-        "Developed a basic understanding of React.js, Node.js, and Express.js.",
-        "Studied REST APIs, MongoDB, and CRUD operations.",
-        "Practiced basic frontend and backend development concepts.",
+        "Developed RESTful APIs using Node.js and Express.js to manage user accounts and workout data.",
+        "Implemented JWT-based authentication with bcrypt password hashing to secure user accounts and protect sensitive data.",
+        "Designed and integrated MongoDB databases using Mongoose to manage user profiles and workout records, supporting full CRUD operations and data relationships.",
+        "Integrated Google Gemini AI with LangChain to build a backend chat API that delivers AI-powered fitness and nutrition assistance.",
+        "Built protected API routes using JWT middleware so users can only access and manage their own profiles and workout records.",
+        "Structured the backend into routes, controllers, and models to keep the codebase modular and easier to maintain.",
       ],
     },
   ],
 
   education: [
     {
-      degree: "Bachelors In Software Engineering",
-      institution: "International Islamic University, Islamabad",
-      period: "2022 - 2026",
+      degree: "BS in Software Engineering",
+      institution: "International Islamic University - Islamabad, Pakistan",
+      period: "Sep, 2022 – June, 2026",
       location: "Islamabad, Pakistan",
       description:
         "Pursuing Bachelor of Science in Software Engineering, building strong foundations in software architecture, database management, and web development.",

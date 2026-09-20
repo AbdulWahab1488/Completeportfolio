@@ -50,7 +50,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", maxWidth: "340px", lineHeight: "1.6" }}>
-              Web Developer & Software Engineering student at International Islamic University Islamabad.
+              Backend Developer & Software Engineer from International Islamic University Islamabad.
             </p>
           </div>
 
